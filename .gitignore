@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+.dev_secret_key
+*.db
+*.db-*
+backend/uploads/
+
+# Frontend dependencies and generated output
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS files
+.DS_Store
