@@ -18,6 +18,7 @@ import type {
 
 const TOKEN_STORAGE_KEY = 'hc_access_token';
 const USER_STORAGE_KEY = 'hc_user_profile';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_STORAGE_KEY);
@@ -53,7 +54,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
   if (res.status === 204) {
     return undefined as T;
   }

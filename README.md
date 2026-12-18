@@ -83,6 +83,17 @@ cd frontend
 npm install
 ```
 
+## Netlify Deployment
+
+The root `netlify.toml` configures Netlify to build the frontend from `frontend/`, publish
+`frontend/dist`, and serve React Router routes through the SPA entry point.
+
+Netlify hosts the frontend only; the FastAPI backend and its database/uploads must be hosted
+separately. Set the Netlify environment variable `VITE_API_BASE_URL` to the backend's public
+origin (for example, `https://api.example.com`, with no trailing slash) and configure the backend's
+`HERITAGE_CORS_ORIGINS` to include the Netlify site origin. Without a deployed backend, the app's
+API-backed pages, login, and contribution workflows will not work.
+
 ---
 
 ## Running the Application (Separate Terminals)
