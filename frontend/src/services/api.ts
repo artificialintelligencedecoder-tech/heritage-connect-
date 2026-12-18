@@ -60,7 +60,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
 
   const contentType = res.headers.get('content-type') || '';
-  const data = contentType.includes('application/json') ? await res.json() : await res.text();
+  const isJson = contentType.includes('application/json') || contentType.includes('+json');
+  const data = isJson ? await res.json() : await res.text();
 
   if (!res.ok) {
     const detail =
@@ -68,6 +69,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
         ? String((data as { detail: unknown }).detail)
         : `Request failed with status ${res.status}`;
     throw new Error(detail);
+  }
+
+  if (!isJson) {
+    throw new Error('The API returned an unexpected response. Check the backend configuration.');
   }
 
   return data as T;
